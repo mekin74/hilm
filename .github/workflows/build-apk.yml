@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download Hilm code
         run: |
-          curl -L -o hilm.zip "https://muse.ai/files/1571195226077246/30405394562482819/okf5n1npkoy64929ssijmeqs/hilm-android-v2.zip"
+          curl -L -o hilm.zip "https://muse.ai/files/1571195226077246/1880835209720716/6w6ybh36bgjyexue9hw0izkc/hilm-android-v3.zip"
           unzip -o hilm.zip
           cp -r hilm-android/. .
       - uses: actions/setup-java@v4
