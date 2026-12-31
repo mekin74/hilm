@@ -1,0 +1,27 @@
+name: Build Hilm APK
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Hilm code
+        run: |
+          curl -L -o hilm.zip "https://muse.ai/files/1571195226077246/30405394562482819/okf5n1npkoy64929ssijmeqs/hilm-android-v2.zip"
+          unzip -o hilm.zip
+          cp -r hilm-android/. .
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.9
+      - run: gradle assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hilm-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
